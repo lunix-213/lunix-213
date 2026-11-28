@@ -4,17 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link href="../../img/favicon-32x32.png" rel="icon">
-  <title>LUNIX ANALISA RPT — Portal Analisa Data Klaim &amp; Billing RS</title>
+  <title>LUNIX ANALISA — App Launcher</title>
 
-  <!-- Google Fonts: Inter, Plus Jakarta Sans & IBM Plex Mono (Standar LuniX v5.1) -->
+  <!-- Google Fonts: Inter, Plus Jakarta Sans & IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 
   <style>
     /* ========================================================================= */
-    /* LUNIX v5.1 EXECUTIVE LANDING SYSTEM (OBSIDIAN-INDIGO & CHAMPAGNE GOLD)    */
-    /* Zero Blur Filter • Zero Canvas Loop • Instant Paint                       */
+    /* LUNIX v5.1 PROGRAM LAUNCHER EDITION (MINIMALIST • UNOFFICIAL • ZERO BLUR) */
     /* ========================================================================= */
     :root {
       --bg-editorial: #ebeff7;
@@ -23,14 +22,9 @@
       --surface-soft: #f8fafc;
 
       --border-subtle: #dde4f0;
-      --border-strong: #cbd5e1;
-
       --indigo-600: #4f46e5;
       --indigo-700: #4338ca;
-      --indigo-950: #1e1b4b;
-      --sky-500: #0ea5e9;
       --amber-300: #fcd34d;
-      --amber-500: #f59e0b;
       --emerald-500: #10b981;
 
       --text-title: #0f172a;
@@ -70,7 +64,6 @@
       background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
     }
 
-    /* Top Accent Line */
     .top-accent-bar {
       height: 3px;
       width: 100%;
@@ -78,7 +71,6 @@
       flex-shrink: 0;
     }
 
-    /* Architectural Corner Marks */
     .page-cross {
       position: fixed;
       font-family: 'IBM Plex Mono', monospace;
@@ -94,7 +86,7 @@
     .cross-br { bottom: 32px; right: 32px; }
 
     /* ========================================================================= */
-    /* 1. EXECUTIVE TOP NAVBAR                                                   */
+    /* 1. TOP NAVBAR                                                             */
     /* ========================================================================= */
     #main-header {
       position: relative;
@@ -208,7 +200,7 @@
     }
 
     /* ========================================================================= */
-    /* 2. CENTER STAGE: ANIMATED PERIMETER BEAM SPLIT SHOWCASE                   */
+    /* 2. CENTER OBJECT: DESKTOP PROGRAM LAUNCHER WINDOW                         */
     /* ========================================================================= */
     .stage-wrapper {
       flex: 1;
@@ -225,32 +217,47 @@
       100% { transform: translate(-50%, -50%) rotate(360deg); }
     }
 
-    .deck-beam-frame {
+    @keyframes slowOrbit {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .launcher-beam-shell {
       position: relative;
       padding: 2px;
       width: 100%;
-      max-width: 920px;
-      border-radius: 28px;
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.30), rgba(15, 23, 42, 0.16), rgba(245, 158, 11, 0.28));
+      max-width: 650px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.32), rgba(15, 23, 42, 0.2), rgba(245, 158, 11, 0.30));
       overflow: hidden;
       overflow: clip;
-      box-shadow: 0 28px 64px -16px rgba(30, 27, 75, 0.24), 0 8px 22px -6px rgba(15, 23, 42, 0.08);
+      box-shadow:
+        0 30px 64px -16px rgba(15, 23, 42, 0.24),
+        0 10px 24px -8px rgba(30, 27, 75, 0.14);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
     }
 
-    .deck-beam-frame::before {
+    .launcher-beam-shell:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 36px 72px -16px rgba(30, 27, 75, 0.30),
+        0 12px 28px -8px rgba(15, 23, 42, 0.16);
+    }
+
+    .launcher-beam-shell::before {
       content: "";
       position: absolute;
       top: 50%;
       left: 50%;
-      width: max(175%, 1120px);
+      width: max(180%, 960px);
       aspect-ratio: 1 / 1;
       background: conic-gradient(
         from 0deg,
         transparent 0deg 220deg,
-        rgba(99, 102, 241, 0.72) 255deg,
+        rgba(99, 102, 241, 0.75) 255deg,
         rgba(56, 189, 248, 0.95) 286deg,
         rgba(252, 211, 77, 1) 315deg,
-        rgba(129, 140, 248, 0.75) 340deg,
+        rgba(129, 140, 248, 0.78) 340deg,
         transparent 360deg
       );
       animation: spinBorderBeam 6.5s linear infinite;
@@ -258,364 +265,292 @@
       z-index: 0;
     }
 
-    .deck-inner {
+    .launcher-window {
       position: relative;
       z-index: 1;
-      border-radius: 26px;
+      border-radius: 24px;
       overflow: hidden;
       overflow: clip;
       background: var(--surface-white);
-      display: grid;
-      grid-template-columns: 380px 1fr;
     }
 
-    /* Left Panel: Obsidian-Indigo Vault Showcase */
-    .deck-visual-panel {
-      background-color: var(--bg-vault);
-      background-image:
-        radial-gradient(circle at 18% 16%, rgba(99, 102, 241, 0.24) 0%, transparent 48%),
-        radial-gradient(circle at 85% 86%, rgba(251, 191, 36, 0.15) 0%, transparent 50%),
-        radial-gradient(circle at 68% 24%, rgba(56, 189, 248, 0.14) 0%, transparent 44%),
-        linear-gradient(155deg, #070b18 0%, #0d152d 52%, #131633 100%);
-      padding: 28px;
-      color: #ffffff;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-      border-right: 1px solid rgba(49, 46, 129, 0.5);
-    }
-
-    .vault-dot-grid {
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
-      background-size: 22px 22px;
-      opacity: 0.42;
-      pointer-events: none;
-    }
-
-    .vault-corner-frame {
-      position: absolute;
-      inset: 14px;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      pointer-events: none;
-    }
-    .vault-corner-frame .c-tl,
-    .vault-corner-frame .c-tr,
-    .vault-corner-frame .c-bl,
-    .vault-corner-frame .c-br {
-      position: absolute;
-      width: 15px;
-      height: 15px;
-    }
-    .vault-corner-frame .c-tl { top: -1px; left: -1px; border-top: 1.5px solid rgba(252, 211, 77, 0.7); border-left: 1.5px solid rgba(252, 211, 77, 0.7); border-top-left-radius: 18px; }
-    .vault-corner-frame .c-tr { top: -1px; right: -1px; border-top: 1.5px solid rgba(56, 189, 248, 0.7); border-right: 1.5px solid rgba(56, 189, 248, 0.7); border-top-right-radius: 18px; }
-    .vault-corner-frame .c-bl { bottom: -1px; left: -1px; border-bottom: 1.5px solid rgba(129, 140, 248, 0.7); border-left: 1.5px solid rgba(129, 140, 248, 0.7); border-bottom-left-radius: 18px; }
-    .vault-corner-frame .c-br { bottom: -1px; right: -1px; border-bottom: 1.5px solid rgba(252, 211, 77, 0.7); border-right: 1.5px solid rgba(252, 211, 77, 0.7); border-bottom-right-radius: 18px; }
-
-    .vault-top-row {
-      position: relative;
-      z-index: 2;
+    /* Native App Launcher Titlebar */
+    .launcher-titlebar {
+      height: 42px;
+      padding: 0 18px;
+      background: #070b18;
+      border-bottom: 1px solid rgba(99, 102, 241, 0.22);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 12px;
+      user-select: none;
     }
 
-    .vault-monogram-pill {
-      display: inline-flex;
+    .win-controls {
+      display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(252, 211, 77, 0.32);
+      gap: 7px;
+    }
+
+    .win-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .win-dot.d-red { background: #fb7185; opacity: 0.85; }
+    .win-dot.d-amber { background: #fbbf24; opacity: 0.85; }
+    .win-dot.d-green { background: #34d399; opacity: 0.85; }
+
+    .win-path {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: rgba(203, 213, 225, 0.75);
+      letter-spacing: 0.03em;
+    }
+
+    .win-unofficial-chip {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem;
       font-weight: 700;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.14em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(252, 211, 77, 0.1);
+      border: 1px solid rgba(252, 211, 77, 0.38);
       color: var(--amber-300);
     }
 
-    /* Portrait Frame with Built-in Vector Fallback */
-    .portrait-frame-box {
+    /* Launcher Split Body */
+    .launcher-body {
+      display: grid;
+      grid-template-columns: 232px 1fr;
+      min-height: 276px;
+    }
+
+    /* Left Pod: Pure Iconic Object (ZERO Text Clutter) */
+    .launcher-icon-pod {
       position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 270px;
-      border-radius: 18px;
+      background-color: var(--bg-vault);
+      background-image:
+        radial-gradient(circle at 50% 45%, rgba(99, 102, 241, 0.28) 0%, transparent 62%),
+        radial-gradient(circle at 82% 84%, rgba(252, 211, 77, 0.14) 0%, transparent 52%),
+        linear-gradient(160deg, #070b18 0%, #0e1630 58%, #141838 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: linear-gradient(145deg, #0d152d 0%, #172042 100%);
-      box-shadow: 0 16px 34px -10px rgba(0, 0, 0, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      border-right: 1px solid #e2e8f0;
     }
 
-    .portrait-fallback-art {
+    .pod-grid {
       position: absolute;
       inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 20px;
-      text-align: center;
-      z-index: 1;
-    }
-
-    .portrait-image {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 24%;
-      display: block;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .deck-beam-frame:hover .portrait-image {
-      transform: scale(1.035);
-    }
-
-    .portrait-vignette {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      background: linear-gradient(180deg, rgba(7, 11, 24, 0.14) 0%, transparent 45%, rgba(7, 11, 24, 0.68) 100%);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1px);
+      background-size: 20px 20px;
+      opacity: 0.45;
       pointer-events: none;
     }
 
-    .portrait-caption-overlay {
+    /* Precision Orbital Ring Around App Icon */
+    .pod-orbit-svg {
       position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 12px;
-      z-index: 4;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.66rem;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.9);
-      letter-spacing: 0.06em;
+      width: 196px;
+      height: 196px;
+      pointer-events: none;
+      opacity: 0.55;
+      animation: slowOrbit 28s linear infinite;
     }
 
-    .vault-instansi-footer {
+    /* Tactile 3D-Feel App Squircle Icon */
+    .app-squircle-tile {
       position: relative;
       z-index: 2;
+      width: 112px;
+      height: 112px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #172046 0%, #0b1024 100%);
+      border: 1.5px solid rgba(129, 140, 248, 0.42);
+      box-shadow:
+        0 20px 38px -10px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 -10px 20px rgba(79, 70, 229, 0.22);
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: rgba(224, 231, 255, 0.84);
+      justify-content: center;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease;
     }
 
-    .vault-instansi-dot {
-      width: 6px;
-      height: 6px;
+    .launcher-beam-shell:hover .app-squircle-tile {
+      transform: scale(1.06) translateY(-2px);
+      border-color: rgba(252, 211, 77, 0.65);
+    }
+
+    /* Subtle Status LED on App Tile Corner */
+    .tile-led {
+      position: absolute;
+      top: 11px;
+      right: 11px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: #38bdf8;
-      flex-shrink: 0;
+      background: #34d399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18);
     }
 
-    /* Right Panel: Clean Editorial Information & Launch Action */
-    .deck-content-panel {
-      padding: 36px 38px;
+    /* Right Pad: Clean Minimalist Launch Controls */
+    .launcher-pad {
+      padding: 30px 32px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 22px;
       background: var(--surface-white);
-      text-align: left;
     }
 
-    .deck-category-tag {
+    .pad-header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .unofficial-tag {
+      align-self: flex-start;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--indigo-700);
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
       background: #eef2ff;
       border: 1px solid #c7d2fe;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 16px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--indigo-700);
+      text-transform: uppercase;
     }
 
-    .deck-title-main {
+    .pad-title {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 2.15rem;
+      font-size: 1.85rem;
       font-weight: 800;
       color: var(--text-title);
-      line-height: 1.12;
       letter-spacing: -0.03em;
-      margin-bottom: 12px;
+      line-height: 1.12;
+      margin-top: 2px;
     }
 
-    .deck-title-main .gradient-accent {
-      background: linear-gradient(135deg, #4f46e5 0%, #0284c7 62%, #d97706 100%);
+    .pad-title span {
+      background: linear-gradient(135deg, #4f46e5 0%, #0284c7 65%, #d97706 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
 
-    .deck-description {
-      font-size: 0.9rem;
-      line-height: 1.62;
+    .pad-subtitle {
+      font-size: 0.86rem;
       color: var(--text-muted);
       font-weight: 500;
-      margin-bottom: 22px;
+      line-height: 1.5;
     }
 
-    /* Feature Highlights Grid */
-    .feature-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-bottom: 26px;
-    }
-
-    .feature-item {
+    /* Compact Launcher Spec Chips */
+    .spec-strip {
       display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      padding: 11px 13px;
-      border-radius: 14px;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .spec-chip {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.67rem;
+      font-weight: 600;
+      color: var(--text-body);
       background: var(--surface-soft);
       border: 1px solid #e2e8f0;
-      transition: border-color 0.18s ease, background-color 0.18s ease;
+      padding: 4px 9px;
+      border-radius: 7px;
     }
 
-    .feature-item:hover {
-      border-color: #c7d2fe;
-      background: #f5f7ff;
-    }
-
-    .feature-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background: #eef2ff;
-      color: var(--indigo-600);
+    /* Tactile Launch Button with Inline Keycap */
+    .launch-cta-btn {
       display: flex;
       align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .feature-text strong {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text-title);
-      margin-bottom: 2px;
-    }
-
-    .feature-text span {
-      display: block;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    /* Core Launch CTA Button */
-    .cta-group {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .deck-launch-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 12px;
       width: 100%;
-      padding: 15px 24px;
+      padding: 14px 18px 14px 20px;
       border-radius: 14px;
-      background: linear-gradient(90deg, #070b18 0%, #1b2254 50%, #070b18 100%);
-      border: 1px solid rgba(67, 56, 202, 0.45);
+      background: linear-gradient(90deg, #070b18 0%, #1b2254 52%, #070b18 100%);
+      border: 1px solid rgba(67, 56, 202, 0.48);
       color: #ffffff;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
       text-decoration: none;
-      box-shadow: 0 12px 28px -8px rgba(30, 27, 75, 0.45);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 12px 26px -8px rgba(30, 27, 75, 0.45);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
       position: relative;
       overflow: hidden;
     }
 
-    .deck-launch-btn::after {
+    .launch-cta-btn::after {
       content: "";
       position: absolute;
       top: 0;
       left: -120%;
-      width: 60%;
+      width: 55%;
       height: 100%;
       background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.18) 50%, transparent 80%);
       transition: transform 0.55s ease;
       pointer-events: none;
     }
 
-    .deck-launch-btn:hover::after {
-      transform: translateX(380%);
+    .launch-cta-btn:hover::after {
+      transform: translateX(390%);
     }
 
-    .deck-launch-btn:hover {
+    .launch-cta-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 16px 34px -8px rgba(67, 56, 202, 0.52);
+      box-shadow: 0 16px 32px -8px rgba(67, 56, 202, 0.52);
     }
 
-    .deck-launch-btn:active {
-      transform: translateY(0);
-    }
-
-    .deck-launch-btn .arrow-icon {
-      color: var(--amber-300);
-      font-size: 1.05rem;
-      line-height: 1;
-      transition: transform 0.2s ease;
-    }
-
-    .deck-launch-btn:hover .arrow-icon {
-      transform: translate(3px, -2px);
-    }
-
-    .cta-subhint {
+    .launch-cta-left {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      font-size: 0.71rem;
-      color: var(--text-subtle);
-      font-weight: 500;
+      gap: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
     }
 
-    .kbd-pill {
+    .launch-play-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(252, 211, 77, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--amber-300);
+      flex-shrink: 0;
+    }
+
+    .launch-keycap {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 0.66rem;
       font-weight: 600;
-      padding: 1px 6px;
-      border-radius: 5px;
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      color: var(--text-body);
+      color: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
     }
 
     /* ========================================================================= */
@@ -657,44 +592,27 @@
       }
     }
 
-    /* Responsive Breakpoints */
-    @media (max-width: 860px) {
-      .deck-beam-frame {
-        max-width: 520px;
+    /* Mobile Responsive */
+    @media (max-width: 680px) {
+      .launcher-beam-shell {
+        max-width: 420px;
       }
-      .deck-inner {
+      .launcher-body {
         grid-template-columns: 1fr;
       }
-      .deck-visual-panel {
+      .launcher-icon-pod {
         border-right: none;
-        border-bottom: 1px solid rgba(49, 46, 129, 0.45);
-        padding: 24px;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 26px 20px;
       }
-      .portrait-frame-box {
-        height: 220px;
+      .launcher-pad {
+        padding: 24px 22px;
       }
-      .deck-content-panel {
-        padding: 28px 26px;
-      }
-      .deck-title-main {
-        font-size: 1.85rem;
-      }
-    }
-
-    @media (max-width: 600px) {
+      .win-path,
       .nav-meta-badge,
       .page-cross,
-      .cta-subhint {
+      .launch-keycap {
         display: none;
-      }
-      #main-header {
-        padding: 14px 16px 6px;
-      }
-      .stage-wrapper {
-        padding: 12px 14px 20px;
-      }
-      .deck-content-panel {
-        padding: 24px 20px;
       }
       .footer-inner {
         flex-direction: column;
@@ -714,7 +632,7 @@
   <span class="page-cross cross-bl">+</span>
   <span class="page-cross cross-br">+</span>
 
-  <!-- 1. EXECUTIVE NAVBAR -->
+  <!-- 1. TOP NAVBAR -->
   <header id="main-header">
     <div class="nav-container">
       <div class="nav-brand">
@@ -742,131 +660,105 @@
 
       <div class="nav-meta-badge">
         <span class="meta-dot"></span>
-        <span>PORTAL READY &bull; v5.1</span>
+        <span>LAUNCHER &bull; v5.1</span>
       </div>
     </div>
   </header>
 
-  <!-- 2. CENTER STAGE: EXECUTIVE SPLIT SHOWCASE DECK -->
+  <!-- 2. CENTER STAGE: MINIMALIST PROGRAM LAUNCHER -->
   <main class="stage-wrapper">
-    <section class="deck-beam-frame" aria-label="LUNIX Analisa Data Portal">
-      <div class="deck-inner">
+    <section class="launcher-beam-shell" aria-label="LUNIX Analisa Data Launcher">
+      <div class="launcher-window">
 
-        <!-- Left Visual Vault Panel -->
-        <div class="deck-visual-panel">
-          <div class="vault-dot-grid"></div>
-          <div class="vault-corner-frame">
-            <span class="c-tl"></span>
-            <span class="c-tr"></span>
-            <span class="c-bl"></span>
-            <span class="c-br"></span>
+        <!-- App Window Titlebar -->
+        <div class="launcher-titlebar">
+          <div class="win-controls" aria-hidden="true">
+            <span class="win-dot d-red"></span>
+            <span class="win-dot d-amber"></span>
+            <span class="win-dot d-green"></span>
           </div>
-
-          <div class="vault-top-row">
-            <span class="vault-monogram-pill">LUNIX &bull; RPT</span>
-          </div>
-
-          <!-- Portrait Box with Seamless Fallback Artwork -->
-          <div class="portrait-frame-box">
-            <div class="portrait-fallback-art" aria-hidden="true">
-              <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2.5L21 7l-9 4.5L3 7l9-4.5z" stroke="#fcd34d" />
-                <path d="M3 12l9 4.5 9-4.5" stroke="#38bdf8" />
-                <path d="M3 17l9 4.5 9-4.5" stroke="#818cf8" />
-              </svg>
-              <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:-0.02em;color:#fff;">
-                LUNIX ANALISA
-              </div>
-              <div style="font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:#94a3b8;">
-                CLAIMS &amp; BILLING SUITE
-              </div>
-            </div>
-
-            <img
-              src="img/p_lunix_001.jpg"
-              alt="LUNIX Analisa Data"
-              class="portrait-image"
-              onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='img/lunix.jpg';}else{this.style.display='none';}"
-            >
-            <div class="portrait-vignette"></div>
-            <div class="portrait-caption-overlay">
-              <span>CLAIMS ANALYTICS</span>
-              <span>INA-CBG vs RS</span>
-            </div>
-          </div>
-
-          <div class="vault-instansi-footer">
-            <span class="vault-instansi-dot"></span>
-            <span>UPTD Khusus RSUD dr. Soekardjo</span>
-          </div>
+          <span class="win-path">lunix://analisa-data</span>
+          <span class="win-unofficial-chip">UNOFFICIAL</span>
         </div>
 
-        <!-- Right Editorial Content & Launch Panel -->
-        <div class="deck-content-panel">
-          <div>
-            <div class="deck-category-tag">
-              <span>&#10022; CLAIMS &amp; BILLING INTELLIGENCE &#10022;</span>
-            </div>
+        <!-- Launcher Split Body -->
+        <div class="launcher-body">
 
-            <h1 class="deck-title-main">
-              LUNIX <span class="gradient-accent">Analisa Data</span>
-            </h1>
+          <!-- Left Visual Pod: Pure App Icon Reactor (Zero Text) -->
+          <div class="launcher-icon-pod" aria-hidden="true">
+            <div class="pod-grid"></div>
 
-            <p class="deck-description">
-              Portal verifikasi berkas klaim BPJS Kesehatan dan rekonsiliasi data billing Tarif RS terhadap realisasi INA-CBG &mdash; cepat, terukur, <em>unofficial but useful</em>.
-            </p>
+            <!-- Orbital Precision Reticle -->
+            <svg class="pod-orbit-svg" viewBox="0 0 200 200" fill="none">
+              <circle cx="100" cy="100" r="88" stroke="url(#orbitGrad)" stroke-width="1" stroke-dasharray="4 6" />
+              <circle cx="100" cy="100" r="70" stroke="rgba(255,255,255,0.14)" stroke-width="0.75" />
+              <circle cx="100" cy="12" r="3" fill="#fcd34d" />
+              <circle cx="188" cy="100" r="2.5" fill="#38bdf8" />
+              <defs>
+                <linearGradient id="orbitGrad" x1="20" y1="20" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fcd34d" stop-opacity="0.9" />
+                  <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.5" />
+                  <stop offset="100%" stop-color="#818cf8" stop-opacity="0.9" />
+                </linearGradient>
+              </defs>
+            </svg>
 
-            <div class="feature-list">
-              <div class="feature-item">
-                <div class="feature-icon" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="20" x2="18" y2="10"></line>
-                    <line x1="12" y1="20" x2="12" y2="4"></line>
-                    <line x1="6" y1="20" x2="6" y2="14"></line>
-                  </svg>
-                </div>
-                <div class="feature-text">
-                  <strong>Matriks Analisa Per Batch, Ruangan &amp; Dokter DPJP</strong>
-                  <span>Agregasi otomatis status KLAIM, PENDING, GAGAL, KOSONG beserta perhitungan Net Profit / Loss.</span>
-                </div>
-              </div>
-
-              <div class="feature-item">
-                <div class="feature-icon" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                    <line x1="16" y1="17" x2="8" y2="17"></line>
-                  </svg>
-                </div>
-                <div class="feature-text">
-                  <strong>Drill-Down NO SEP &amp; Ekspor Dokumen Presisi</strong>
-                  <span>Telusuri rincian berkas pasien 1 klik dan unduh laporan PDF Vektor Landscape maupun Excel (.xlsx).</span>
-                </div>
-              </div>
+            <!-- Tactile App Icon Tile -->
+            <div class="app-squircle-tile">
+              <span class="tile-led"></span>
+              <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+                <!-- Isometric Base Platform -->
+                <path d="M28 45L10 35.5L28 26L46 35.5L28 45Z" fill="rgba(99,102,241,0.22)" stroke="#818cf8" stroke-width="1.6" stroke-linejoin="round" />
+                <!-- Rising Analytics Bars -->
+                <rect x="17" y="23" width="5" height="12" rx="2" fill="#38bdf8" />
+                <rect x="25.5" y="15" width="5" height="20" rx="2" fill="#fcd34d" />
+                <rect x="34" y="19" width="5" height="16" rx="2" fill="#a5b4fc" />
+                <!-- Floating Apex Spark -->
+                <path d="M28 7L30.2 10.8L28 12L25.8 10.8L28 7Z" fill="#fcd34d" />
+              </svg>
             </div>
           </div>
 
-          <div class="cta-group">
+          <!-- Right Minimalist Launch Pad -->
+          <div class="launcher-pad">
+            <div class="pad-header">
+              <span class="unofficial-tag">&#9670; Unofficial Utility</span>
+
+              <h1 class="pad-title">
+                LUNIX <span>Analisa Data</span>
+              </h1>
+
+              <p class="pad-subtitle">
+                Alat bantu cek data klaim &amp; billing RS &mdash; <em>unofficial, but useful</em>.
+              </p>
+
+              <div class="spec-strip">
+                <span class="spec-chip">BUILD v5.1</span>
+                <span class="spec-chip">KLAIM &amp; BILLING</span>
+                <span class="spec-chip">WEB APP</span>
+              </div>
+            </div>
+
             <a
               id="launchPortalBtn"
               href="https://script.google.com/macros/s/AKfycbzSiT7wTDRnML5SMXe2eBdBYTun8sbttLVuIKZOsGJH9iLQGh6RbgxPKTk0MvBa5GpO6g/exec"
               target="_blank"
               rel="noopener noreferrer"
-              class="deck-launch-btn"
+              class="launch-cta-btn"
             >
-              <span>Buka Portal LUNIX Analisa Data</span>
-              <span class="arrow-icon" aria-hidden="true">&#8599;</span>
+              <span class="launch-cta-left">
+                <span class="launch-play-badge" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                  </svg>
+                </span>
+                <span>Jalankan Aplikasi</span>
+              </span>
+              <span class="launch-keycap">Enter &#8629;</span>
             </a>
-
-            <div class="cta-subhint">
-              <span>Terbuka di tab baru (Google Apps Script Web App)</span>
-              <span>Pintasan: <kbd class="kbd-pill">Enter</kbd></span>
-            </div>
           </div>
-        </div>
 
+        </div>
       </div>
     </section>
   </main>
@@ -875,11 +767,11 @@
   <footer id="main-footer">
     <div class="footer-inner">
       <span>Me and my AI Friend built this <span class="coffee">&#9749;</span> LUNIX Ecosystem 2026</span>
-      <span>LUNIX ANALISA RPT &bull; v5.1</span>
+      <span>LUNIX ANALISA &bull; UNOFFICIAL</span>
     </div>
   </footer>
 
-  <!-- LIGHTWEIGHT ZERO-IDLE-GPU VISIBILITY & KEYBOARD HANDLER -->
+  <!-- VISIBILITY PAUSE & ENTER SHORTCUT -->
   <script>
     (function () {
       document.addEventListener('visibilitychange', function () {
